@@ -39,13 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'universitycanteen1@gmail.com';
-            $mail->Password = 'hiwq iuuq wmrn wzys'; // Replace with your 16-character app password
+            $mail->Username = getenv('MAIL_USERNAME');
+            $mail->Password = getenv('MAIL_PASSWORD');
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port = 465;
 
             // Update sender to match Gmail address
-            $mail->setFrom('universitycanteen1@gmail.com', 'Friends Catering');
+            $mail->setFrom(getenv('MAIL_USERNAME'), 'Friends Catering');
 
             // Recipients
             $mail->addAddress($email);
